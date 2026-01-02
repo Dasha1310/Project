@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="frame">
+    <main class="card" role="main">
+        <header>
+            <h1>Тест — менеджер Name/Value</h1>
+            <p class="hint">
+                Введіть пару у форматі <code>Name=Value</code> (лише латинські літери та цифри),
+                пробіли навколо "=" ігноруються.
+            </p>
+        </header>
+
+        <section class="top-row" aria-label="Додавання">
+            <div class="input-wrap">
+                <input
+                        id="nv-input"
+                        type="text"
+                        placeholder="Name=Value"
+                        aria-label="Введення пари імʼя дорівнює значення"
+                />
+                <button id="add-btn" class="primary" aria-label="Додати">Додати</button>
+            </div>
+        </section>
+
+        <div id="msg" class="error" aria-live="polite" style="display:none"></div>
+
+        <div class="content">
+            <div class="left">
+                <label for="pair-list">Список пар Name/Value</label>
+                <select
+                        id="pair-list"
+                        class="listbox"
+                        multiple
+                        size="10"
+                        aria-label="Список пар"
+                ></select>
+            </div>
+
+            <div class="controls" aria-hidden="false">
+                <button id="sort-name">Сортувати за імʼям</button>
+                <button id="sort-value">Сортувати за значенням</button>
+                <button id="delete">Видалити</button>
+                <button id="clear-all">Очистити все</button>
+            </div>
+        </div>
+
+        <p class="hint">
+            Підтримка клавіатури: Enter — додати, Delete — видалити вибрані.
+        </p>
+    </main>
+</div>
+</body>
+<script src="script.js" defer></script>
+</html>
