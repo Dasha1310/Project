@@ -7,7 +7,6 @@
     const sortValueBtn = document.getElementById("sort-value");
     const deleteBtn = document.getElementById("delete");
 
-    // Дозволені тільки літери та цифри, пробіли навколо '=' допускаються
     const regex = /^\s*[A-Za-z0-9]+\s*=\s*[A-Za-z0-9]+\s*$/;
 
     function addPair() {
@@ -21,26 +20,28 @@
         const clean = text.replace(/\s*/g, "");
 
         const option = document.createElement("option");
-        option.text = clean;
         option.value = clean;
+        option.text = clean;
 
         list.appendChild(option);
         input.value = "";
     }
 
     function getPairsArray() {
-        const arr = [];
+        const result = [];
         const options = list.options;
 
         for (let i = 0; i < options.length; i++) {
             const parts = options[i].value.split("=");
-            arr.push({
+
+            result.push({
                 name: parts[0],
                 value: parts[1],
                 raw: options[i].value
             });
         }
-        return arr;
+
+        return result;
     }
 
     function rebuildList(arr) {
@@ -48,55 +49,56 @@
 
         for (let i = 0; i < arr.length; i++) {
             const opt = document.createElement("option");
-            opt.text = arr[i].raw;
             opt.value = arr[i].raw;
+            opt.text = arr[i].raw;
             list.appendChild(opt);
         }
     }
 
-    function sortByName() {
-        const arr = getPairsArray();
+    function smartCompare(a, b) {
+        const numA = Number(a);
+        const numB = Number(b);
 
-        arr.sort((a, b) => {
-            if (a.name < b.name) return -1;
-            if (a.name > b.name) return 1;
-            return 0;
-        });
+        if (!Number.isNaN(numA) && !Number.isNaN(numB)) {
+            return numA - numB;
+        }
 
-        rebuildList(arr);
+        if (a < b) return -1;
+        if (a > b) return 1;
+        return 0;
     }
 
-    function sortByValue() {
+    function sortBy(field) {
         const arr = getPairsArray();
 
-        arr.sort((a, b) => {
-            if (a.value < b.value) return -1;
-            if (a.value > b.value) return 1;
-            return 0;
+        arr.sort(function (x, y) {
+            return smartCompare(x[field], y[field]);
         });
 
         rebuildList(arr);
     }
 
     function deleteSelected() {
-        const options = list.options;
-
-        for (let i = options.length - 1; i >= 0; i--) {
-            if (options[i].selected) {
+        for (let i = list.options.length - 1; i >= 0; i--) {
+            if (list.options[i].selected) {
                 list.remove(i);
             }
         }
     }
 
     addBtn.onclick = addPair;
-    sortNameBtn.onclick = sortByName;
-    sortValueBtn.onclick = sortByValue;
+    sortNameBtn.onclick = function () {
+        sortBy("name");
+    };
+    sortValueBtn.onclick = function () {
+        sortBy("value");
+    };
     deleteBtn.onclick = deleteSelected;
 
-    input.addEventListener("keydown", function (e) {
+    input.onkeydown = function (e) {
         if (e.key === "Enter") {
             addPair();
         }
-    });
+    };
 
 })();
